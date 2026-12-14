@@ -1,0 +1,17 @@
+name: Build WandEnhancer
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build project
+        run: .\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WandEnhancer-win-x64
+          path: |
+            **/*.exe
+            !**/obj/**
+            !**/ref/**
